@@ -255,7 +255,20 @@ section.sec{position:relative;padding:120px 0 40px}
 .mon .g{position:absolute;top:8px;left:8px;font-family:var(--label);font-weight:800;font-size:12px;padding:2px 10px;color:#0b0f1e}
 .mon h4{font-size:17px;margin:10px 0 2px;font-family:var(--label)}
 .mon p{font-size:13.5px;color:#aeb6cc;line-height:1.55}
-.dg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;margin-top:72px}
+.dg{margin-top:72px}
+.dl{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.tw{margin-top:64px}.tw h3,.dg h3{font-size:22px;margin-bottom:16px}
+.twbox{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:24px;align-items:start}
+.fl{cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit;transition:background .2s}
+.fl:hover{background:rgba(233,212,154,.08)}
+.fl.on{background:linear-gradient(90deg,rgba(233,212,154,.22),rgba(13,19,38,.4));box-shadow:inset 3px 0 0 var(--star)}
+.twimg{position:relative;aspect-ratio:1216/832;background:#05070f center/cover no-repeat;transition:background-image .3s}
+.twimg.none{display:grid;place-items:center;background:radial-gradient(circle,#1b2342,#05070f 70%)}
+.twimg.none::after{content:"???";font-family:var(--latin);font-size:56px;letter-spacing:.3em;color:var(--star);opacity:.7}
+.twfig{margin:0}
+.twfig figcaption{padding:12px 6px 4px}
+.twfig figcaption b{font-family:var(--label);font-size:18px;display:block}
+.twfig figcaption span{color:#c3c9dc;font-size:14.5px}
 .dg h3{font-size:22px;margin-bottom:16px}
 .dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .dcard{position:relative;border:1px solid var(--line);background:rgba(13,19,38,.6);overflow:hidden;cursor:pointer}
@@ -327,6 +340,8 @@ footer b{color:var(--ink);font-family:var(--serif)}
   .ranks{grid-template-columns:repeat(3,1fr);row-gap:28px}.ranks::before{display:none}
   .g2,.items{grid-template-columns:1fr}
   .cal{grid-template-columns:repeat(2,1fr)}
+  .twbox{grid-template-columns:1fr}.twfig{order:-1}
+  .dl{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .strip{grid-template-columns:repeat(6,1fr)}
   .plist{grid-template-columns:repeat(2,1fr)}
 }
@@ -334,7 +349,7 @@ footer b{color:var(--ink);font-family:var(--serif)}
   .cards{grid-template-columns:repeat(2,1fr);gap:10px}
   .race .grid{grid-template-columns:1fr}
   .cal{grid-template-columns:1fr}
-  .dl{grid-template-columns:1fr}
+  .dl{grid-template-columns:1fr!important}
   .sbox{grid-template-columns:1fr}
   .tl::before{left:84px}.tl li{grid-template-columns:84px 1fr;gap:20px}.tl li::before{left:80px}.tl .y{font-size:14px;padding-right:10px}
   .pin span{font-size:10.5px}
@@ -423,9 +438,11 @@ footer b{color:var(--ink);font-family:var(--serif)}
   <div class="head reveal"><div class="en">BESTIARY</div><h2>마물 도감</h2><p>마물도 모험가와 같은 등급으로 나뉘어요. 같은 등급의 3~4명 파티가 기준이에요.</p><div class="orn">✦</div></div>
   <div class="chips reveal" id="mchips" style="justify-content:center;margin:0 0 26px"></div>
   <div class="mgrid2" id="mons"></div>
-  <div class="dg reveal">
-    <div><h3>미궁</h3><div class="dl" id="dung"></div></div>
-    <div><h3>별의 탑 · 100층</h3><div class="tower" id="tower"></div><p class="note">입장료 은화 2. 죽을 고비엔 귀환석으로 빠져나와요. 없으면 구조대 비용이 빚으로 남아요.</p></div>
+  <div class="dg reveal"><h3>미궁</h3><div class="dl" id="dung"></div></div>
+  <div class="tw reveal">
+    <h3>별의 탑 · 100층</h3><p class="note" style="margin:-6px 0 16px">층을 누르면 그 층의 모습이 보여요. 입장료 은화 2. 죽을 고비엔 귀환석으로 빠져나와요. 없으면 구조대 비용이 빚으로 남아요.</p>
+    <div class="twbox"><div class="tower" id="tower"></div>
+      <figure class="twfig frame"><i class="c a"></i><i class="c b"></i><i class="c d"></i><i class="c e"></i><div class="twimg" id="twImg"></div><figcaption id="twCap"></figcaption></figure></div>
   </div>
 </div></section>
 
@@ -638,13 +655,13 @@ const DUNGEONS = [
   ['침몰 도시','미렌 앞바다','백금','낙하 때 가라앉은 제국의 항구','sunken'],
 ];
 const TOWER = [
-  ['100층','???','도달한 사람이 없다'],
-  ['62~99층','성','기록 없음. 기억과 소망이 형체를 얻는다고 한다'],
-  ['61층','미스릴','잠든 자들의 회랑 · 현재 최고 기록'],
-  ['41~60층','백금~미스릴','뒤집힌 하늘, 거울의 방 · 3차 직업 인장'],
-  ['21~40층','금','얼어붙은 도시, 사막 · 30층 돌파가 백금 승급 시험'],
-  ['11~20층','은','지하 숲'],
-  ['1~10층','동','석조 회랑 · 10층마다 보스와 귀환 전이진'],
+  ['100층','???','도달한 사람이 없다',''],
+  ['62~99층','성','기록 없음. 기억과 소망이 형체를 얻는다고 한다','f6'],
+  ['61층','미스릴','잠든 자들의 회랑 · 현재 최고 기록','f5'],
+  ['41~60층','백금~미스릴','뒤집힌 하늘, 거울의 방 · 3차 직업 인장','f4'],
+  ['21~40층','금','얼어붙은 도시, 사막 · 30층 돌파가 백금 승급 시험','f3'],
+  ['11~20층','은','지하 숲','f2'],
+  ['1~10층','동','석조 회랑 · 10층마다 보스와 귀환 전이진','f1'],
 ];
 const PLACES = [
   ['서문','서문 거리','역마차 정류장, 위령비, 환전소. 도시의 현관'],
@@ -807,7 +824,11 @@ $$('#mchips .chip').forEach(c => c.onclick = () => showMon(c.dataset.g)); showMo
 $('#lb').onclick = () => $('#lb').classList.remove('open');
 $('#dung').innerHTML = DUNGEONS.map(([n,w,g,d,f]) => `<div class="dcard" data-f="${f}" data-n="${esc(n)}" data-c="${esc(g+'급 · '+w+' · '+d)}"><img src="img/d/${f}.webp" alt="${esc(n)}" loading="lazy"><span class="gd" style="background:${gc(g)}">${g}급</span><div class="tx"><b>${esc(n)}</b><small>${esc(w)}</small><span>${esc(d)}</span></div></div>`).join('');
 $$('#dung .dcard').forEach(c => c.onclick = () => { $('#lbImg').src = `img/d/${c.dataset.f}.webp`; $('#lbCap').innerHTML = `${c.dataset.n}<small>${c.dataset.c}</small>`; $('#lb').classList.add('open'); });
-$('#tower').innerHTML = TOWER.map(([f,g,d],i) => `<div class="fl${i===0?' top':''}${f==='61층'?' rec':''}"><div class="n">${f}</div><div class="d">${d}<small>권장 ${g}</small></div></div>`).join('');
+$('#tower').innerHTML = TOWER.map(([f,g,d,im],i) => `<button class="fl${i===0?' top':''}${f==='61층'?' rec':''}" data-i="${i}"><div class="n">${f}</div><div class="d">${d}<small>권장 ${g}</small></div></button>`).join('');
+function showFloor(i){ const [f,g,d,im] = TOWER[i]; $$('#tower .fl').forEach((b,k) => b.classList.toggle('on', k===i)); const box = $('#twImg');
+  if (im){ box.classList.remove('none'); box.style.backgroundImage = `url(img/t/${im}.webp)`; } else { box.classList.add('none'); box.style.backgroundImage = 'none'; }
+  $('#twCap').innerHTML = `<b>${f} · 권장 ${g}</b><span>${d}</span>`; }
+$$('#tower .fl').forEach(b => b.onclick = () => showFloor(+b.dataset.i)); showFloor(TOWER.length-1);
 
 /* 벨하임 */
 let night = false, pcur = 0;
